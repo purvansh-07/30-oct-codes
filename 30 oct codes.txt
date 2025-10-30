@@ -1,0 +1,50 @@
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    FILE *fp = fopen("file.txt", "r");
+    char content[1024];
+
+    if (fp == NULL) {
+        printf("File does not exist!");
+        return 0;
+    }
+
+    // file read
+    while (fgets(content, sizeof(content), fp) != NULL) {
+        printf("%s", content);
+    }
+
+    
+    
+    printf("The sum of the number in the file is: %d", sum);
+
+
+    // longest word
+    int maxWlen = 0;
+    char longestWord[100], currentWord[100];
+    // for (int i = 0; content[i] != '\0'; i++) {
+    //     if (content[i] !=' ' && content[i] !='\n' && content[i] != '\t') {
+    //         currentWord[currentWlen] = content[i];
+    //         currentWlen++;
+    //     } else {
+    //         if (currentWlen > 0) {
+    //             currentWord[currentWlen]='\0';
+    //             if (currentWlen > maxWlen) {
+    //                 maxWlen = currentWlen;
+    //                 strcpy(longestWord,currentWord);
+    //             }
+    //             currentWlen= 0;
+    //         }
+    //     }
+    // }
+    while (fscanf(fp, "%s", currentWord) == 1) {
+        if (strlen(currentWord) > maxWlen) {
+            maxWlen = strlen(currentWord);
+            strcpy(longestWord, currentWord);
+        }
+    }
+    printf("Longest word: %s\n", longestWord);
+    fclose(fp);
+    return 1;
+}
